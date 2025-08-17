@@ -1,0 +1,15 @@
+import 'package:blog_app/core/errors/failures.dart';
+import 'package:blog_app/core/usecases/usecase.dart';
+import 'package:blog_app/core/entities/user.dart';
+import 'package:blog_app/features/auth/domain/repository/auth_repository.dart';
+import 'package:fpdart/fpdart.dart';
+
+class CurrentUser implements Usecase<User, NoParams> {
+  final AuthRepository authRepository;
+
+  CurrentUser(this.authRepository);
+  @override
+  Future<Either<Failures, User>> call(params) async {
+    return await authRepository.getCurrentUser();
+  }
+}
